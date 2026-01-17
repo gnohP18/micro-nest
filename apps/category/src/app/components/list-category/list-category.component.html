@@ -1,0 +1,74 @@
+<div class="page-wrapper">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Explore Our Categories</h1>
+      <p class="hero-subtitle">Discover a wide variety of products organized by category</p>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="search-container">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search categories..."
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearch($event)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="categories-section">
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="spinner"></div>
+      <p>Loading categories...</p>
+    </div>
+
+    <div *ngIf="error" class="error-banner">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      <span>{{ error }}</span>
+    </div>
+
+    <div class="categories-grid" *ngIf="!isLoading && categories.length > 0">
+      <div 
+        class="category-card" 
+        *ngFor="let category of categories"
+        (click)="onCategoryClick(category)"
+      >
+        <div class="card-image-container">
+          <img 
+            [src]="category.image" 
+            [alt]="category.title"
+            class="card-image"
+            onerror="this.src='/assets/images/placeholder.jpg'"
+          />
+          <div class="card-overlay">
+            <button class="view-btn">View Products</button>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="card-icon" *ngIf="category.icon">{{ category.icon }}</div>
+          <h3 class="card-title">{{ category.title }}</h3>
+          <p class="card-description" *ngIf="category.description">{{ category.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && categories.length === 0" class="empty-state">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <h3>No Categories Found</h3>
+      <p>Try adjusting your search criteria</p>
+    </div>
+  </section>
+</div>

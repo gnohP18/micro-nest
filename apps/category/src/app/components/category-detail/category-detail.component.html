@@ -1,0 +1,92 @@
+<div class="detail-wrapper">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading category details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-container">
+    <h2>{{ error }}</h2>
+    <p>The category you're looking for doesn't exist.</p>
+  </div>
+
+  <!-- Category Details -->
+  <div *ngIf="category && !isLoading" class="detail-container">
+    <!-- Header Section -->
+    <section class="category-header">
+      <div class="header-content">
+        <div class="breadcrumb">
+          <a href="javascript:void(0);" class="breadcrumb-link">Categories</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current">{{ category.title }}</span>
+        </div>
+        <div class="header-layout">
+          <div class="header-image">
+            <img [src]="category.image" [alt]="category.title" class="category-image" />
+          </div>
+          <div class="header-info">
+            <div class="category-icon">{{ category.icon }}</div>
+            <h1 class="category-title">{{ category.title }}</h1>
+            <p class="category-subtitle">{{ category.description }}</p>
+            <p class="category-description">{{ category.fullDescription }}</p>
+            <div class="header-stats">
+              <div class="stat">
+                <span class="stat-value">{{ category.products?.length || 0 }}</span>
+                <span class="stat-label">Products</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <div class="products-header">
+        <h2>Featured Products</h2>
+        <p>Explore our selection of quality items in this category</p>
+      </div>
+
+      <div class="products-grid" *ngIf="category?.products && category.products.length > 0">
+        <div class="product-card" *ngFor="let product of category.products">
+          <div class="product-image-wrapper">
+            <img 
+              [src]="product.image" 
+              [alt]="product.name"
+              class="product-image"
+              onerror="this.src='/assets/images/placeholder.jpg'"
+            />
+            <div class="product-badge" *ngIf="product.rating">
+              ⭐ {{ product.rating }}
+            </div>
+          </div>
+          <div class="product-content">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-description">{{ product.description }}</p>
+            <div class="product-footer">
+              <div class="product-price">${{ product.price.toFixed(2) }}</div>
+              <div class="product-actions">
+                <button 
+                  class="btn-view"
+                  (click)="onProductClick(product)"
+                >
+                  View
+                </button>
+                <button 
+                  class="btn-cart"
+                  (click)="addToCart(product)"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+            <div class="product-reviews" *ngIf="product.reviews">
+              <span class="reviews-count">{{ product.reviews }} reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

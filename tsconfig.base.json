@@ -22,6 +22,9 @@
                 "apps/cart/src/app/components/cart-button.component.tsx"
             ],
             "cart/Module": ["apps/cart/src/remote-entry.ts"],
+            "category/Routes": [
+                "apps/category/src/app/remote-entry/entry.routes.ts"
+            ],
             "hub": ["libs/shared/hub/src/index.ts"],
             "product-app/BestSellingFragment": [
                 "apps/product-app/src/app/components/best-selling.component.ts"
